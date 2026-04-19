@@ -1,4 +1,4 @@
-import { createEnv } from '@t3-oss/env-nextjs';
+import { createEnv } from '@t3-oss/env-core';
 import { z } from 'zod';
 
 const bool = z.enum(['true', 'false']).transform(value => {
@@ -10,34 +10,24 @@ const bool = z.enum(['true', 'false']).transform(value => {
 });
 
 export const env = createEnv({
-    shared: {
-        NEXT_PUBLIC_SENTRY_DSN: process.env.NODE_ENV === 'development' ? z.string().optional() : z.string(),
-        NEXT_PUBLIC_DEV_SENTRY_DISABLED: bool.optional(),
-    },
     /**
-     * Specify your server-side environment variables schema here. This way you can ensure the app isn't
-     * built with invalid env vars.
+     * Client-side environment variables exposed by Expo.
+     * Prefix with EXPO_PUBLIC_ to inline them at build time via Metro.
      */
-    server: {},
-    /**
-     * Specify your client-side environment variables schema here.
-     * For them to be exposed to the client, prefix them with `NEXT_PUBLIC_`.
-     */
+    clientPrefix: 'EXPO_PUBLIC_',
     client: {
-        NEXT_PUBLIC_BUILD_ENV: z.enum(['development', 'stage', 'production']),
-        NEXT_PUBLIC_NODE_ENV: z.enum(['development', 'production', 'test']),
-        NEXT_PUBLIC_SENTRY_REPORT_URI: z.string().url(),
+        EXPO_PUBLIC_BUILD_ENV: z.enum(['development', 'stage', 'production']),
+        EXPO_PUBLIC_SENTRY_DSN: process.env.NODE_ENV === 'development' ? z.string().optional() : z.string(),
+        EXPO_PUBLIC_DEV_SENTRY_DISABLED: bool.optional(),
     },
     /**
      * Destructure all variables from `process.env` to make sure they aren't tree-shaken away.
      */
     runtimeEnv: {
-        NEXT_PUBLIC_BUILD_ENV: process.env.NEXT_PUBLIC_BUILD_ENV,
-        NEXT_PUBLIC_SENTRY_DSN: process.env.NEXT_PUBLIC_SENTRY_DSN,
-        NEXT_PUBLIC_NODE_ENV: process.env.NODE_ENV,
-        NEXT_PUBLIC_DEV_SENTRY_DISABLED:
-            process.env.NODE_ENV === 'development' ? process.env.NEXT_PUBLIC_DEV_SENTRY_DISABLED : undefined,
-        NEXT_PUBLIC_SENTRY_REPORT_URI: process.env.NEXT_PUBLIC_SENTRY_REPORT_URI,
+        EXPO_PUBLIC_BUILD_ENV: process.env.EXPO_PUBLIC_BUILD_ENV,
+        EXPO_PUBLIC_SENTRY_DSN: process.env.EXPO_PUBLIC_SENTRY_DSN,
+        EXPO_PUBLIC_DEV_SENTRY_DISABLED:
+            process.env.NODE_ENV === 'development' ? process.env.EXPO_PUBLIC_DEV_SENTRY_DISABLED : undefined,
     },
     skipValidation: !!process.env.SKIP_ENV_VALIDATION || process.env.npm_lifecycle_event === 'lint',
 });

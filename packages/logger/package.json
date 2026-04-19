@@ -3,12 +3,10 @@
     "version": "0.0.1",
     "type": "module",
     "peerDependencies": {
-        "next": "16.x",
+        "@sentry/react-native": "^6.x",
         "react": "19.x"
     },
     "dependencies": {
-        "@sentry/browser": "^10.38.0",
-        "@sentry/nextjs": "^10.38.0",
         "loglevel": "^1.9.2",
         "react": "^19.1.0"
     },

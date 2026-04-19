@@ -1,4 +1,4 @@
-import { captureException, setExtras } from '@sentry/browser';
+import { captureException, setExtras } from '@sentry/react-native';
 import { getLogger } from 'loglevel';
 
 type Extras = Parameters<typeof setExtras>[0];

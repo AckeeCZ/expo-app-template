@@ -1,7 +1,7 @@
 import {
     ErrorBoundary as SentryErrorBoundary,
     type ErrorBoundaryProps as SentryErrorBoundaryProps,
-} from '@sentry/nextjs';
+} from '@sentry/react-native';
 
 export interface ErrorBoundaryProps extends Partial<SentryErrorBoundaryProps> {}
 
