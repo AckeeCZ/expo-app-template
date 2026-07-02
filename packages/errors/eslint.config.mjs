@@ -1,3 +1,3 @@
-import { nextjsConfig } from '@tooling/eslint/config';
+import { baseConfig } from '@tooling/eslint/config';
 
-export default nextjsConfig;
+export default baseConfig;

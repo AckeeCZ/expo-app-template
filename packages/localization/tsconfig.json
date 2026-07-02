@@ -1,4 +1,4 @@
 {
-    "extends": "@tooling/typescript/nextjs",
+    "extends": "@tooling/typescript/base",
     "include": ["**/*.ts", "**/*.mjs", "lokse.config.ts"]
 }

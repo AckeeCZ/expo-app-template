@@ -1,6 +1,6 @@
 // @ts-check
 // @ts-expect-error Not typed
-import expoConfig from 'eslint-config-expo/flat';
+import expoConfig from 'eslint-config-expo/flat.js';
 // @ts-expect-error Not typed
 import testingLibrary from 'eslint-plugin-testing-library';
 // @ts-expect-error Not typed
@@ -9,10 +9,17 @@ import tseslint from 'typescript-eslint';
 
 import { baseConfig } from './base.js';
 
+// expoConfig already registers these plugins — skip baseConfig blocks that redefine them
+const expoPlugins = new Set(['@typescript-eslint', 'react', 'react-hooks', 'import', 'expo']);
+const baseConfigWithoutExpoPlugins = baseConfig.filter(c => {
+    if (!c.plugins) return true;
+
+    return !Object.keys(c.plugins).some(p => expoPlugins.has(p));
+});
+
 // Flat config version of ESLint v9
 export const reactNativeConfig = tseslint.config(
-    // Base config: TypeScript, common JS/TS settings, JavaScript and React rules
-    ...baseConfig,
+    ...baseConfigWithoutExpoPlugins,
     // Expo/React Native rules on top
     ...expoConfig,
     {

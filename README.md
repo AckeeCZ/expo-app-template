@@ -1,121 +1,127 @@
-# Bootstrapped app with create-next-app by Ackee
+# React Native Template by Ackee
 
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+This is a [React Native](https://reactnative.dev/) / [Expo](https://expo.dev/) monorepo bootstrapped with [`create-expo`](https://docs.expo.dev/more/create-expo/).
 
-We are using our skeleton written in Typescript and based on create-next-app => https://github.com/AckeeCZ/next-app-template
+## Stack
+
+- **App:** React Native + Expo 55, React 19, React Navigation v7
+- **Monorepo:** Yarn Workspaces + Turbo
+- **Forms:** React Hook Form + Zod
+- **i18n:** expo-localization + react-intl + `@workspace/localization`
+- **Error tracking:** Sentry (`@sentry/react-native`)
+- **Animations:** Reanimated 4
+- **React Compiler** enabled
 
 ## Getting Started
 
-0. Activate package manager & Install dependencies
-   This project uses `yarn@4.x`:
+### 1. Enable package manager & install dependencies
 
-    ```sh
-    # adds required binaries based on packageManager field in package.json
-    corepack enable
-    ```
+This project uses `yarn@4.x` via Corepack:
 
-    then install dependencies by running:
+```sh
+corepack enable
+yarn
+```
 
-    ```sh
-    yarn
-    ```
+### 2. Set up environment variables
 
-1. [Download `env.local` from Passwd](https://ackee.passwd.team/secrets/3vA3iG87ziu3RAchXXUM) and rename it to `.env.local`.
+Copy the template and fill in the required values:
 
-    > Be aware that env. variables are validated with predefined zod schema in `src/env/index.mjs`.
-    > If you need to add/remove a new env. var., don't forget the update the schema too.
+```sh
+cp apps/mobile/.env.template.local apps/mobile/.env.local
+```
 
-2. Set `sheetId` in `template/tooling/lokse/config/index.js` & fetch fresh translations:
+Key variables:
 
-    ```sh
-    # Go to the app
-    cd apps/web
+| Variable | Description |
+|----------|-------------|
+| `EXPO_PUBLIC_BUILD_ENV` | `development` \| `stage` \| `production` |
+| `EXPO_PUBLIC_SENTRY_DSN` | Sentry DSN (optional in development) |
+| `EXPO_PUBLIC_DEV_SENTRY_DISABLED` | Set `"true"` to disable Sentry locally |
+| `SENTRY_AUTH_TOKEN` | Required for EAS source map uploads |
 
-    # Fetch fresh translations
-    yarn localize
-    ```
+### 3. Start the development server
 
-3. Launch development server:
+```sh
+# Start Expo dev server
+yarn start
 
-    ```sh
-    yarn dev
-    ```
+# Or launch directly on a simulator/emulator
+yarn ios
+yarn android
+```
 
-    Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project Structure
 
-    You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+```
+apps/
+  mobile/         # React Native / Expo app
+packages/
+  api/            # API client (React Query)
+  common/         # Shared utilities
+  env/            # Environment validation
+  errors/         # Error types
+  localization/   # i18n messages
+  logger/         # Logger (Sentry-backed)
+tooling/
+  eslint/         # Shared ESLint flat config
+  prettier/       # Shared Prettier config
+  typescript/     # Shared TypeScript configs
+```
 
-## Envs
+## Common Commands
 
--   For local development, you need to provide `.env.local` with those vars placed in the `apps/web`. 
+### Root (all workspaces via Turbo)
+
+```sh
+yarn lint          # lint all workspaces
+yarn lint:fix      # lint + auto-fix
+yarn format        # prettier all workspaces
+yarn test:ci       # unit tests with coverage
+yarn cir-dep       # circular dependency check
+yarn build         # full build
+```
+
+### Mobile (`apps/mobile`)
+
+```sh
+yarn start              # expo start
+yarn ios                # run on iOS simulator
+yarn android            # run on Android emulator
+yarn types-check        # tsc --noEmit
+yarn lint               # expo lint
+yarn test:unit          # jest --watchAll
+yarn test:unit:ci       # jest --coverage
+yarn test:e2e           # maestro test .maestro/
+yarn build:ios          # EAS build for iOS (preview)
+yarn build:android      # EAS build for Android (preview)
+```
 
 ## Localizations
 
-For localizations we use our library for parsing google spreadsheets called Lokše => https://github.com/AckeeCZ/lokse and it works with the google spreadsheet with all texts used in the app to be more easy to fill it for the customer.
-Spreadsheet => https://docs.google.com/spreadsheets/d/1snXqnscRrXD6DDSYOUefgiVDo1GwoTFaUGiS-3-UJYM/edit#gid=0
+Translations live in `packages/localization`. The `@workspace/localization` package is consumed by the mobile app via `react-intl`.
 
-To update translations:
-
-```bash
-yarn localize
-```
-
-To open translations:
-
-```sh
-yarn lokse
-```
-
-## Storybook
-
-We use Storybook for design system of UI components. You can build it and run with:
-
-```bash
-yarn storybook:dev
-```
-
-## Icon generator
-
-For better developer experience we use icon generator. If you want to use it - just add an svg icon to the `src/modules/ui/Icons/Icons/assets` folder and then run:
-
-```bash
-yarn generate-icons
-```
-
-It will generate icons into the React/Typescript components ready to use.
+To add or update translations, edit the message files directly in `packages/localization/src/`.
 
 ## Release
 
 The versioning follows:
 
--   `major` version - for production releases
--   `minor` version - for stage releases
--   `patch` version - hotfixes / minor fixes
+- `major` — production releases
+- `minor` — stage releases
+- `patch` — hotfixes / minor fixes
 
-The version bumping is happening in `apps/web`:
+Builds are created via EAS:
 
-1. Go to the app
-
-    ```sh
-    cd apps/web
-    ```
-
-2. Make sure you're in `dev` branch. Bump the new version as:
-
-    ```sh
-    yarn release 0.19.0
-    ```
-
-    - This calls `scripts/release.mjs`.
-    - It bumps version in the `package.json`.
-    - Updates changelog (adds commits from last git tag).
-    - Waits for closing the changelog file.
-    - Creates release a commit and git tag.
-    - Calls git push (including tags so other developers can correctly generate the changelog too).
+```sh
+# From apps/mobile
+yarn build:ios
+yarn build:android
+```
 
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
-
--   [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
--   [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.Z
+- [Expo Documentation](https://docs.expo.dev/)
+- [React Native Documentation](https://reactnative.dev/docs/getting-started)
+- [React Navigation](https://reactnavigation.org/docs/getting-started)
+- [EAS Build](https://docs.expo.dev/build/introduction/)

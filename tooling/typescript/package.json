@@ -3,7 +3,6 @@
     "version": "0.0.1",
     "exports": {
         "./base": "./base.json",
-        "./nextjs": "./nextjs.json",
         "./node": "./node.json"
     },
     "dependencies": {

@@ -10,7 +10,7 @@ const ROOT = resolve(import.meta.dirname, '../../..');
  */
 function lint(args) {
     const eslint = resolve(ROOT, 'node_modules/.bin/eslint');
-    const defaultConfig = resolve(import.meta.dirname, '../config/next.js');
+    const defaultConfig = resolve(import.meta.dirname, '../config/base.js');
 
     if (args.includes('--debug')) {
         console.debug('eslint bin:', eslint);

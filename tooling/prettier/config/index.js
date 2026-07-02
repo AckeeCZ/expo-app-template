@@ -17,7 +17,6 @@ const config = {
     importOrder: generateImportOrder([
         [
             '^(react/(.*)$)|^(react$)|^(react-native(.*)$)',
-            '^(next/(.*)$)|^(next$)',
             '<BUILTIN_MODULES>',
             '<THIRD_PARTY_MODULES>',
         ],
