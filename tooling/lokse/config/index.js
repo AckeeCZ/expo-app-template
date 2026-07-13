@@ -10,7 +10,7 @@ exports.createLokseConfig = partialConfig => {
     return {
         sheetId: '__TODO__',
         dir: 'translations',
-        column: 'key_web',
+        column: 'key_mobile',
         splitTranslations: true,
         ...partialConfig,
     };

@@ -33,12 +33,12 @@ cp apps/mobile/.env.template.local apps/mobile/.env.local
 
 Key variables:
 
-| Variable | Description |
-|----------|-------------|
-| `EXPO_PUBLIC_BUILD_ENV` | `development` \| `stage` \| `production` |
-| `EXPO_PUBLIC_SENTRY_DSN` | Sentry DSN (optional in development) |
-| `EXPO_PUBLIC_DEV_SENTRY_DISABLED` | Set `"true"` to disable Sentry locally |
-| `SENTRY_AUTH_TOKEN` | Required for EAS source map uploads |
+| Variable                          | Description                              |
+| --------------------------------- | ---------------------------------------- |
+| `EXPO_PUBLIC_BUILD_ENV`           | `development` \| `stage` \| `production` |
+| `EXPO_PUBLIC_SENTRY_DSN`          | Sentry DSN (optional in development)     |
+| `EXPO_PUBLIC_DEV_SENTRY_DISABLED` | Set `"true"` to disable Sentry locally   |
+| `SENTRY_AUTH_TOKEN`               | Required for EAS source map uploads      |
 
 ### 3. Start the development server
 
@@ -101,7 +101,7 @@ yarn build:android      # EAS build for Android (preview)
 
 Translations live in `packages/localization`. The `@workspace/localization` package is consumed by the mobile app via `react-intl`.
 
-To add or update translations, edit the message files directly in `packages/localization/src/`.
+To add or update translations, edit the message files directly in `packages/localization/translations/`.
 
 ## Release
 

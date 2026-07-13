@@ -1,4 +1,4 @@
 {
-    "extends": "@tooling/typescript/base",
-    "include": ["**/*.ts", "**/*.mjs"]
+    "extends": "@tooling/typescript/react-native",
+    "include": ["**/*.ts", "**/*.tsx"]
 }
