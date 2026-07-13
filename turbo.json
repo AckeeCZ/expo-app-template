@@ -7,7 +7,7 @@
         "build": {
             "inputs": ["$TURBO_DEFAULT", ".env.local", ".env"],
             "dependsOn": ["cir-dep", "format", "lint", "^build"],
-            "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
+            "outputs": ["dist/**"]
         },
         "lint": {
             "cache": true,
