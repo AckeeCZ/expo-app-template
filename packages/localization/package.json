@@ -3,7 +3,8 @@
     "dependencies": {
         "@workspace/common": "workspace:*",
         "react": "^19.1.0",
-        "react-intl": "^7.1.11"
+        "react-intl": "^7.1.11",
+        "type-fest": "^4.41.0"
     },
     "devDependencies": {
         "@tooling/eslint": "workspace:*",
