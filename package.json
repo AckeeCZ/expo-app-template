@@ -9,9 +9,8 @@
     "scripts": {
         "postinstall": "turbo telemetry disable",
         "build": "turbo run build --parallel",
-        "dev": "turbo run dev --concurrency 100%",
+        "start": "turbo run start --filter=mobile --ui=tui",
         "cir-dep": "turbo run cir-dep --parallel",
-        "test:ci": "turbo run test:ci --parallel",
         "lint": "turbo run lint --parallel",
         "lint:fix": "turbo run lint --parallel -- --fix",
         "format": "turbo run format --parallel",

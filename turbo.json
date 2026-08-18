@@ -1,13 +1,8 @@
 {
     "$schema": "https://turbo.build/schema.json",
     "tasks": {
-        "test:ci": {
-            "dependsOn": ["//#audit", "build"]
-        },
         "build": {
-            "inputs": ["$TURBO_DEFAULT", ".env.local", ".env"],
-            "dependsOn": ["cir-dep", "format", "lint", "^build"],
-            "outputs": ["dist/**"]
+            "dependsOn": ["lint", "format", "cir-dep", "types-check"]
         },
         "lint": {
             "cache": true,
@@ -17,14 +12,18 @@
             "cache": true,
             "outputLogs": "errors-only"
         },
-        "dev": {
-            "cache": false,
-            "persistent": true,
-            "dependsOn": ["cir-dep"]
-        },
         "cir-dep": {
             "cache": true,
             "outputLogs": "errors-only"
+        },
+        "types-check": {
+            "cache": true,
+            "outputLogs": "errors-only"
+        },
+        "start": {
+            "cache": false,
+            "persistent": true,
+            "interactive": true
         },
         "//#audit": {
             "dependsOn": [],

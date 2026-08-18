@@ -17,12 +17,12 @@ Package manager: **Yarn 4.9.1** (corepack). Always use `yarn`, never `npm` or `p
 ### Root (runs across all workspaces via Turbo)
 
 ```bash
+yarn start         # start the mobile dev server via Turbo (expo start, interactive TUI)
 yarn lint          # lint all workspaces in parallel
 yarn lint:fix      # lint + auto-fix
 yarn format        # prettier all workspaces
-yarn test:ci       # run all unit tests with coverage
 yarn cir-dep       # check for circular dependencies (madge)
-yarn build         # full build (depends on lint, format, cir-dep)
+yarn build         # validation gate (runs lint, format, cir-dep, types-check)
 ```
 
 ### Mobile (`apps/mobile`)
