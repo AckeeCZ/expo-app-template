@@ -14,12 +14,16 @@ A [React Native](https://reactnative.dev/) / [Expo](https://expo.dev/) monorepo 
 
 ## Using this template
 
-This is a pnpm workspaces monorepo, so start a new project by **cloning** it — **not** with `create-expo-app --template`, which strips the template's dotfiles (`.madgerc`, `.env.template.local`, `.nvmrc`, …) and produces a broken project.
+This is a pnpm workspaces monorepo, so start a new project by copying it with [degit](https://github.com/Rich-Harris/degit) — **not** with `create-expo-app --template`, which strips the template's dotfiles (`.madgerc`, `.env.template.local`, `.nvmrc`, …) and produces a broken project.
 
 ```sh
-# Clone, then repoint origin at your own repository
-git clone https://github.com/AckeeCZ/expo-app-template my-app
+# Copy the template WITHOUT its git history, then start your own repo
+npx degit AckeeCZ/expo-app-template my-app
 cd my-app
+git init
+
+# …or clone if you don't mind inheriting the template's git history
+git clone https://github.com/AckeeCZ/expo-app-template my-app
 ```
 
 Then follow the steps below.
