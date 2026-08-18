@@ -5,14 +5,16 @@ const { compilerOptions } = require('./tsconfig.json');
 module.exports = {
     verbose: true,
     preset: 'jest-expo',
-    setupFiles: ['./node_modules/react-native-gesture-handler/jestSetup.js'],
+    setupFiles: [require.resolve('react-native-gesture-handler/jestSetup')],
     testMatch: ['**/__tests__/**/*.test.(tsx|ts)'],
     moduleNameMapper: {
         ...pathsToModuleNameMapper(compilerOptions.paths, { prefix: '<rootDir>/' }),
     },
     transform: {
         '^.+\\.(ts|tsx)$': 'ts-jest',
-        '^.+\\.(js|jsx|mjs)$': 'babel-jest',
+        // Strip Flow/JSX from React Native internals. Scoped to Jest so Metro's own
+        // transform (which applies babel-preset-expo itself) is left untouched.
+        '^.+\\.(js|jsx|mjs)$': ['babel-jest', { presets: ['babel-preset-expo'], configFile: false, babelrc: false }],
     },
     transformIgnorePatterns: [
         '/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry/react-native|native-base|@t3-oss|moti|@shopify))',

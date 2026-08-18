@@ -2,6 +2,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import { Routes } from '~config/routes';
 import type { TabParamList } from '~modules/app/types';
+
 import { HomeNavigator } from '../HomeNavigator';
 import { MenuNavigator } from '../MenuNavigator';
 

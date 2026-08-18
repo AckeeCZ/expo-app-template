@@ -1,5 +1,4 @@
-import type { RouteProp } from '@react-navigation/native';
-import { useRoute } from '@react-navigation/native';
+import { useRoute, type RouteProp } from '@react-navigation/native';
 
 /**
  * Project wrapper around useRoute. Always import from here — never call

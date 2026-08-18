@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // @ts-check
 const { execSync } = require('node:child_process');
 const { resolve } = require('node:path');

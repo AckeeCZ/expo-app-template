@@ -1,0 +1,26 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+  - 'tooling/*'
+
+# React Native / Expo needs a flat, hoisted node_modules so Metro and native-module
+# autolinking resolve packages as expected. https://docs.expo.dev/guides/monorepos/
+nodeLinker: hoisted
+
+# Surface @types/* at the top-level node_modules so TypeScript's automatic type
+# resolution finds the shared ambient types (@types/node, @types/jest, @types/react)
+# provided by @tooling/typescript across every workspace.
+publicHoistPattern:
+  - '@types/*'
+
+# React type packages must resolve to a single instance across the monorepo,
+# otherwise TypeScript treats each copy's ReactNode as a distinct, incompatible type.
+overrides:
+  '@types/react': '~19.2.2'
+
+# Dependencies allowed to run install scripts (pnpm blocks these by default).
+# @sentry/cli   — downloads the sentry-cli binary for source-map upload
+# unrs-resolver — native resolver used by ESLint's TypeScript import plugin
+allowBuilds:
+  '@sentry/cli': true
+  unrs-resolver: true

@@ -4,39 +4,39 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Monorepo Overview
 
-Yarn Workspaces + Turbo monorepo with one app and shared packages:
+pnpm workspaces + Turbo monorepo with one app and shared packages:
 
 - `apps/mobile` — React Native / Expo 55 (React Navigation, React 19)
 - `packages/` — shared API client, common utils, env, errors, localization, logger
 - `tooling/` — shared ESLint, Prettier, TypeScript configs
 
-Package manager: **Yarn 4.9.1** (corepack). Always use `yarn`, never `npm` or `pnpm`.
+Package manager: **pnpm 11.22.0** (corepack). Always use `pnpm`, never `npm` or `yarn`.
 
 ## Common Commands
 
 ### Root (runs across all workspaces via Turbo)
 
 ```bash
-yarn start         # start the mobile dev server via Turbo (expo start, interactive TUI)
-yarn lint          # lint all workspaces in parallel
-yarn lint:fix      # lint + auto-fix
-yarn format        # prettier all workspaces
-yarn cir-dep       # check for circular dependencies (madge)
-yarn build         # validation gate (runs lint, format, cir-dep, types-check)
+pnpm start         # start the mobile dev server via Turbo (expo start, interactive TUI)
+pnpm lint          # lint all workspaces in parallel
+pnpm lint:fix      # lint + auto-fix
+pnpm format        # prettier all workspaces
+pnpm cir-dep       # check for circular dependencies (madge)
+pnpm build         # validation gate (runs lint, format, cir-dep, types-check)
 ```
 
 ### Mobile (`apps/mobile`)
 
 ```bash
-yarn start                 # expo start (dev server)
-yarn ios / yarn android    # start on simulator/emulator
-yarn types-check           # tsc --noEmit
-yarn lint                  # expo lint
-yarn test:unit             # jest --watchAll
-yarn test:unit:ci          # jest --coverage
-yarn test:e2e              # maestro test .maestro/
-yarn build:ios             # EAS build for iOS (preview profile)
-yarn build:android         # EAS build for Android (preview profile)
+pnpm start                 # expo start (dev server)
+pnpm ios / pnpm android    # start on simulator/emulator
+pnpm types-check           # tsc --noEmit
+pnpm lint                  # expo lint
+pnpm test:unit             # jest --watchAll
+pnpm test:unit:ci          # jest --coverage
+pnpm test:e2e              # maestro test .maestro/
+pnpm build:ios             # EAS build for iOS (preview profile)
+pnpm build:android         # EAS build for Android (preview profile)
 ```
 
 ## Code Style
@@ -88,8 +88,8 @@ Notable rule: **no anonymous default exports** for React components — always n
 
 Both unit and E2E tests are actively used:
 
-- **Unit:** Jest with `jest-expo` preset. Test files: `**/__tests__/**/*.test.(tsx|ts)`. Run with `yarn test:unit:ci` for CI (includes coverage).
-- **E2E:** Maestro. Tests live in `.maestro/`. Run with `yarn test:e2e`.
+- **Unit:** Jest with `jest-expo` preset. Test files: `**/__tests__/**/*.test.(tsx|ts)`. Run with `pnpm test:unit:ci` for CI (includes coverage).
+- **E2E:** Maestro. Tests live in `.maestro/`. Run with `pnpm test:e2e`.
 
 ## Git Workflow
 
@@ -100,12 +100,12 @@ GitFlow branching:
 - `dev` — development integration
 - `feature/*`, `release/*`, `hotfix/*` — short-lived branches
 
-CI runs on merge requests (GitLab CI). `yarn install --immutable` is used in CI — do not update `yarn.lock` mid-PR unless intentional.
+CI runs on merge requests (GitLab CI). `pnpm install --frozen-lockfile` is used in CI — do not update `pnpm-lock.yaml` mid-PR unless intentional.
 
 Git hooks (Husky):
 
-- **pre-commit:** `yarn pre-commit` — runs Prettier on staged files + ESLint fix
-- **pre-push:** `yarn cir-dep` — circular dependency check
+- **pre-commit:** `pnpm pre-commit` — runs Prettier on staged files + ESLint fix
+- **pre-push:** `pnpm cir-dep` — circular dependency check
 
 ## Environment Setup
 

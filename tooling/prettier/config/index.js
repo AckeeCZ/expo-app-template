@@ -15,11 +15,7 @@ const config = {
 
     plugins: [require.resolve('@ianvs/prettier-plugin-sort-imports')],
     importOrder: generateImportOrder([
-        [
-            '^(react/(.*)$)|^(react$)|^(react-native(.*)$)',
-            '<BUILTIN_MODULES>',
-            '<THIRD_PARTY_MODULES>',
-        ],
+        ['^(react/(.*)$)|^(react$)|^(react-native(.*)$)', '<BUILTIN_MODULES>', '<THIRD_PARTY_MODULES>'],
         ['^@workspace/(.*)$'],
         ['^~(.*)$'],
         ['^[../]', '^[./]'],

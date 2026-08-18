@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // @ts-check
 const { execSync } = require('node:child_process');
 const { resolve } = require('node:path');
@@ -17,7 +18,7 @@ function format(args) {
     console.log('Formatting files with Prettier:');
 
     execSync(
-        `${prettierBinPath} --ignore-path ${gitignore} --ignore-unknown --log-level=warn --cache --cache-strategy=content --cache-location=.cache/prettier ${args}`,
+        `${prettierBinPath} --ignore-path ${gitignore} --ignore-unknown --no-error-on-unmatched-pattern --log-level=warn --cache --cache-strategy=content --cache-location=.cache/prettier ${args}`,
         {
             encoding: 'utf8',
             stdio: 'inherit',

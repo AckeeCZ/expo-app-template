@@ -18,9 +18,7 @@ export function useLocale() {
         const exactMatch = deviceLocales.find(dl => supportedLocales.includes(dl.languageTag as Locale));
 
         // Fallback: match on languageCode only (e.g. device 'en-GB' → supported 'en-US')
-        const langMatch = supportedLocales.find(l =>
-            deviceLocales.some(dl => l.startsWith(`${dl.languageCode}-`)),
-        );
+        const langMatch = supportedLocales.find(l => deviceLocales.some(dl => l.startsWith(`${dl.languageCode}-`)));
 
         const resolvedLocale = (exactMatch?.languageTag ?? langMatch ?? defaultLocale) as Locale;
         const [lang, region] = resolvedLocale.split('-');

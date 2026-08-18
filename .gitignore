@@ -2,11 +2,10 @@
 
 # dependencies
 **/node_modules
-.pnp
-.pnp.js
 
 # testing
 coverage
+test-results
 
 # storybook
 **/dist/
@@ -25,8 +24,6 @@ build-storybook.log
 
 # debug
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
 .pnpm-debug.log*
 
 # local env files
@@ -50,12 +47,6 @@ apps/web/.env.local
 
 .yalc
 yalc.lock
-
-# yarn 
-.yarn
-!.yarn/releases
-!.yarn/plugins
-.pnp.*
 
 .cache
 
