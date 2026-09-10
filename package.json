@@ -1,5 +1,6 @@
 {
-    "name": "expo-monorepo-template",
+    "name": "expo-app-template",
+    "version": "1.0.0",
     "packageManager": "pnpm@11.22.0",
     "private": true,
     "license": "MIT",
