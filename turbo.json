@@ -1,9 +1,6 @@
 {
     "$schema": "https://turbo.build/schema.json",
     "tasks": {
-        "build": {
-            "dependsOn": ["lint", "format", "cir-dep", "types-check"]
-        },
         "lint": {
             "cache": true,
             "outputLogs": "full"

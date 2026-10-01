@@ -95,7 +95,7 @@ pnpm lint          # lint all workspaces
 pnpm lint:fix      # lint + auto-fix
 pnpm format        # prettier all workspaces
 pnpm cir-dep       # circular dependency check
-pnpm build         # validation gate (lint, format, cir-dep, types-check)
+pnpm build         # validation gate (lint, cir-dep, types-check, prettier --check)
 ```
 
 ### Mobile (`apps/mobile`)

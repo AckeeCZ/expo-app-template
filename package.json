@@ -10,7 +10,8 @@
     },
     "scripts": {
         "postinstall": "turbo telemetry disable",
-        "build": "turbo run build --parallel",
+        "prepare": "husky",
+        "build": "turbo run lint cir-dep types-check --parallel && turbo run format --parallel -- --check",
         "start": "turbo run start --filter=mobile --ui=tui",
         "cir-dep": "turbo run cir-dep --parallel",
         "lint": "turbo run lint --parallel",

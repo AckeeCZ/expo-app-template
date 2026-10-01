@@ -22,7 +22,7 @@ pnpm lint          # lint all workspaces in parallel
 pnpm lint:fix      # lint + auto-fix
 pnpm format        # prettier all workspaces
 pnpm cir-dep       # check for circular dependencies (madge)
-pnpm build         # validation gate (runs lint, format, cir-dep, types-check)
+pnpm build         # validation gate (lint, cir-dep, types-check, prettier --check)
 ```
 
 ### Mobile (`apps/mobile`)

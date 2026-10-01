@@ -11,10 +11,9 @@ module.exports = {
         ...pathsToModuleNameMapper(compilerOptions.paths, { prefix: '<rootDir>/' }),
     },
     transform: {
+        // Plain JS (React Native internals, Flow) falls through to the babel-jest
+        // transform that the jest-expo preset already provides.
         '^.+\\.(ts|tsx)$': 'ts-jest',
-        // Strip Flow/JSX from React Native internals. Scoped to Jest so Metro's own
-        // transform (which applies babel-preset-expo itself) is left untouched.
-        '^.+\\.(js|jsx|mjs)$': ['babel-jest', { presets: ['babel-preset-expo'], configFile: false, babelrc: false }],
     },
     transformIgnorePatterns: [
         '/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry/react-native|native-base|@t3-oss|moti|@shopify))',
@@ -34,12 +33,7 @@ module.exports = {
         '!src/modules/test/**',
         '!src/assets/**',
     ],
-    coveragePathIgnorePatterns: [
-        '/node_modules/',
-        '/__tests__/',
-        '/src/modules/test/',
-        '/src/assets/',
-    ],
+    coveragePathIgnorePatterns: ['/node_modules/', '/__tests__/', '/src/modules/test/', '/src/assets/'],
     // JUnit reporter for GitLab CI
     reporters: [
         'default',
