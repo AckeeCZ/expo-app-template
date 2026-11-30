@@ -1,28 +1,25 @@
 {
-    "name": "expo-monorepo-template",
-    "packageManager": "yarn@4.9.1+sha256.6ffc213b3ce0af5c92507977d9537ea3cc085caa52d1c3f08e94d613407fed19",
+    "name": "expo-app-template",
+    "version": "1.0.0",
+    "packageManager": "pnpm@11.22.0",
     "private": true,
+    "license": "MIT",
     "type": "module",
     "engines": {
         "node": ">=22"
     },
     "scripts": {
         "postinstall": "turbo telemetry disable",
-        "build": "turbo run build --parallel",
-        "dev": "turbo run dev --concurrency 100%",
+        "prepare": "husky",
+        "build": "turbo run lint cir-dep types-check --parallel && turbo run format --parallel -- --check",
+        "start": "turbo run start --filter=mobile --ui=tui",
         "cir-dep": "turbo run cir-dep --parallel",
-        "test:ci": "turbo run test:ci --parallel",
         "lint": "turbo run lint --parallel",
         "lint:fix": "turbo run lint --parallel -- --fix",
         "format": "turbo run format --parallel",
-        "audit": "yarn npm audit --severity moderate --environment production --all",
+        "audit": "pnpm audit --audit-level moderate --prod",
         "pre-commit": "prettier-format --staged --log-level=log && turbo run lint --parallel --force -- --staged --fix"
     },
-    "workspaces": [
-        "apps/*",
-        "packages/*",
-        "tooling/*"
-    ],
     "dependencies": {
         "@tooling/eslint": "workspace:*",
         "@tooling/prettier": "workspace:*",

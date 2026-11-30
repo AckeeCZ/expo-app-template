@@ -5,14 +5,15 @@ const { compilerOptions } = require('./tsconfig.json');
 module.exports = {
     verbose: true,
     preset: 'jest-expo',
-    setupFiles: ['./node_modules/react-native-gesture-handler/jestSetup.js'],
+    setupFiles: [require.resolve('react-native-gesture-handler/jestSetup')],
     testMatch: ['**/__tests__/**/*.test.(tsx|ts)'],
     moduleNameMapper: {
         ...pathsToModuleNameMapper(compilerOptions.paths, { prefix: '<rootDir>/' }),
     },
     transform: {
+        // Plain JS (React Native internals, Flow) falls through to the babel-jest
+        // transform that the jest-expo preset already provides.
         '^.+\\.(ts|tsx)$': 'ts-jest',
-        '^.+\\.(js|jsx|mjs)$': 'babel-jest',
     },
     transformIgnorePatterns: [
         '/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry/react-native|native-base|@t3-oss|moti|@shopify))',
@@ -32,12 +33,7 @@ module.exports = {
         '!src/modules/test/**',
         '!src/assets/**',
     ],
-    coveragePathIgnorePatterns: [
-        '/node_modules/',
-        '/__tests__/',
-        '/src/modules/test/',
-        '/src/assets/',
-    ],
+    coveragePathIgnorePatterns: ['/node_modules/', '/__tests__/', '/src/modules/test/', '/src/assets/'],
     // JUnit reporter for GitLab CI
     reporters: [
         'default',

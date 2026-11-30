@@ -1,15 +1,14 @@
+#!/usr/bin/env node
 // @ts-check
 import { execSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import createStaged from '@tooling/staged';
 
-const ROOT = resolve(import.meta.dirname, '../../..');
-
 /**
  * @param {string} args
  */
 function lint(args) {
-    const eslint = resolve(ROOT, 'node_modules/.bin/eslint');
+    const eslint = resolve(import.meta.dirname, '../../../node_modules/.bin/eslint');
     const defaultConfig = resolve(import.meta.dirname, '../config/base.js');
 
     if (args.includes('--debug')) {

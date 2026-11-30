@@ -118,7 +118,7 @@ const moveDirectories = async userInput => {
         console.log('📄 src/screens/HomeScreen.tsx created.');
 
         console.log('\n✅ Project reset complete. Next steps:');
-        console.log('1. Run `yarn ios` or `yarn android` to start the app.');
+        console.log('1. Run `pnpm ios` or `pnpm android` to start the app.');
         console.log('2. Edit src/screens/HomeScreen.tsx for your first screen.');
         console.log('3. Add routes to src/config/routes.ts and expand the navigator in src/App.tsx.');
         if (userInput === 'y') {

@@ -1,10 +1,18 @@
-import {
-    ErrorBoundary as SentryErrorBoundary,
-    type ErrorBoundaryProps as SentryErrorBoundaryProps,
-} from '@sentry/react-native';
+import type { ComponentProps } from 'react';
+import { ErrorBoundary as SentryErrorBoundary } from '@sentry/react-native';
+
+import { ErrorFallback } from './ErrorFallback';
+
+type SentryErrorBoundaryProps = ComponentProps<typeof SentryErrorBoundary>;
 
 export interface ErrorBoundaryProps extends Partial<SentryErrorBoundaryProps> {}
 
-export const ErrorBoundary = ({ children, ...props }: ErrorBoundaryProps) => (
-    <SentryErrorBoundary showDialog {...props} children={children} />
+const defaultFallback: SentryErrorBoundaryProps['fallback'] = ({ error, resetError }) => (
+    <ErrorFallback error={error} resetError={resetError} />
+);
+
+export const ErrorBoundary = ({ children, fallback = defaultFallback, ...props }: ErrorBoundaryProps) => (
+    <SentryErrorBoundary fallback={fallback} {...props}>
+        {children}
+    </SentryErrorBoundary>
 );

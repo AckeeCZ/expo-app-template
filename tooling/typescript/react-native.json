@@ -3,11 +3,11 @@
     "display": "React Native",
     "extends": "./base.json",
     "compilerOptions": {
-        "lib": ["dom", "dom.iterable", "esnext", "ESNext.Promise"],
-        "baseUrl": "src",
-        "jsx": "preserve",
+        "jsx": "react-native",
+        "lib": ["DOM", "ESNext"],
         "module": "ESNext",
-        "moduleResolution": "Bundler"
+        "moduleResolution": "Bundler",
+        "customConditions": ["react-native"]
     },
-    "include": ["src"]
+    "include": ["**/*.ts", "**/*.tsx"]
 }
